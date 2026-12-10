@@ -14,7 +14,7 @@ version.workspace = true
 
 [dependencies]
 cfg-if = "1"
-iso3166-static = { default-features = false, version = "0.4.2" }
+iso3166-static = { default-features = false, version = "0.5.0" }
 iso4217-macros.workspace = true
 serde = { optional = true, workspace = true }
 zerocopy = { default-features = false, features = [
