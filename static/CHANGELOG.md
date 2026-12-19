@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2](https://github.com/jcape/iso4217/compare/iso4217-static-v0.3.1...iso4217-static-v0.3.2) - 2026-12-19
+
+### Other
+
+- *(deps)* update iso3166-static requirement from 0.4.2 to 0.5.0
+
 ## [0.3.1](https://github.com/jcape/iso4217/compare/iso4217-static-v0.3.0...iso4217-static-v0.3.1) - 2026-10-07
 
 ### Other
