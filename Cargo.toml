@@ -7,7 +7,7 @@ resolver = "2"
 iso4217-macros = { default-features = false, path = "./macros", version = "=0.3.2" }
 iso4217-parser = { default-features = false, path = "./parser", version = "=0.3.2" }
 jiff = { default-features = false, version = "1.1.1" }
-quick-xml = { features = ["serialize"], version = "0.42" }
+quick-xml = { features = ["serialize"], version = "0.43" }
 serde = { default-features = false, features = ["derive"], version = "1.0.229" }
 
 [workspace.lints.clippy]
