@@ -141,7 +141,7 @@ jobs:
           toolchain: nightly
       - uses: r7kamura/rust-problem-matchers@v1
       - run: |
-          cargo doc \
+          cargo +nightly doc \
             --workspace \
             --release \
             --all-features \
@@ -156,10 +156,10 @@ jobs:
           toolchain: 1.88.0
       - uses: taiki-e/install-action@cargo-nextest
       - run: |
-          cargo nextest run \
+          cargo +1.88.0 nextest run \
             --workspace \
             --profile ci
-          cargo test \
+          cargo +1.88.0 test \
             --workspace \
             --doc
       - uses: codecov/codecov-action@v7
