@@ -37,7 +37,7 @@ impl Error {
         matches!(self, Self::InvalidCharset)
     }
 
-    /// Whether this error is of the `InvalidCharset` variant.
+    /// Whether this error is of the `NoUniversalCurrency` variant.
     #[inline]
     #[must_use]
     pub const fn is_no_universal_currency(&self) -> bool {
@@ -51,7 +51,7 @@ impl Display for Error {
         f.write_str(match self {
             Self::InvalidCode => "Invalid currency code",
             Self::InvalidLength => "Invalid currency code length",
-            Self::InvalidCharset => "Currency code contains non-ASCII characters",
+            Self::InvalidCharset => "Currency code must contain only upper-case ASCII letters",
             Self::NoUniversalCurrency => "Country does not have a universal currency",
         })
     }

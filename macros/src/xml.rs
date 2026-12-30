@@ -22,7 +22,7 @@ fn build_error() -> TokenStream {
             InvalidCode,
             /// The code string given is the wrong length to be a currency code.
             InvalidLength,
-            /// The code string given contains non-ASCII characters.
+            /// The code given contains characters other than upper-case ASCII letters.
             InvalidCharset,
             /// The country in question does not have a universal currency.
             NoUniversalCurrency,
@@ -87,24 +87,59 @@ fn build_impl(entryset: &EntrySet) -> TokenStream {
                 }
             }
 
-            /// Try to derive a currency from the given ASCII string slice.
+            /// Try to derive a currency from the given byte slice.
+            ///
+            /// The slice must contain exactly three upper-case ASCII alphabetic
+            /// characters.
+            ///
+            /// # Errors
+            ///
+            /// - [`Error::InvalidLength`] if the slice is not three bytes long.
+            /// - [`Error::InvalidCharset`] if any byte is not an upper-case ASCII
+            ///   letter.
+            /// - [`Error::InvalidCode`] if the bytes are not a known currency code.
+            ///
+            /// # Examples
+            ///
+            /// ```
+            /// use iso4217_static::{Currency, Error};
+            ///
+            /// assert_eq!(Ok(Currency::UsDollar), Currency::from_bytes(b"USD"));
+            /// assert_eq!(Err(Error::InvalidLength), Currency::from_bytes(b"USDX"));
+            /// assert_eq!(Err(Error::InvalidCharset), Currency::from_bytes(b"usd"));
+            /// assert_eq!(Err(Error::InvalidCharset), Currency::from_bytes(b"U5D"));
+            /// assert_eq!(Err(Error::InvalidCode), Currency::from_bytes(b"AAA"));
+            /// ```
             #[inline]
-            pub const fn from_str_slice(value: &str) -> Result<Self, Error> {
-                if value.len() != 3 {
+            pub const fn from_bytes(value: &[u8]) -> Result<Self, Error> {
+                let [first, second, third] = value else {
                     return Err(Error::InvalidLength);
-                }
+                };
 
-                if !value.is_ascii() {
+                if !first.is_ascii_uppercase()
+                    || !second.is_ascii_uppercase()
+                    || !third.is_ascii_uppercase()
+                {
                     return Err(Error::InvalidCharset);
                 }
 
-                match value.as_bytes() {
+                match value {
                     #(
                         #bytes => Ok(Self::#id),
                     )*
 
                     _ => Err(Error::InvalidCode),
                 }
+            }
+
+            /// Try to derive a currency from the given ASCII string slice.
+            ///
+            /// # Errors
+            ///
+            /// See [`Currency::from_bytes()`].
+            #[inline]
+            pub const fn from_str_slice(value: &str) -> Result<Self, Error> {
+                Self::from_bytes(value.as_bytes())
             }
 
             /// The string code for this currency value.
